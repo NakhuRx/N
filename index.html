@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>にほんご れんしゅうノート | สมุดฝึกภาษาญี่ปุ่น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#F4EFE3;
+    --washi-deep:#EAE2CF;
+    --ink:#22242A;
+    --ink-soft:#4A4C55;
+    --indigo:#2B4570;
+    --indigo-deep:#1D3050;
+    --hanko:#B0392E;
+    --hanko-deep:#8E2C24;
+    --gold:#B8862E;
+    --line:#D8CDAF;
+    --paper-line: rgba(43,69,112,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--washi);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(43,69,112,0.05) 0, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(176,57,46,0.04) 0, transparent 45%);
+    color:var(--ink);
+    font-family:'Zen Kaku Gothic New','Noto Sans Thai',sans-serif;
+    min-height:100vh;
+  }
+  .jp{font-family:'Shippori Mincho',serif;}
+
+  /* ===== Header ===== */
+  header{
+    padding:56px 24px 40px;
+    text-align:center;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  header::before{
+    content:"";
+    position:absolute; inset:10px;
+    border:1px solid rgba(43,69,112,0.15);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.18em;
+    color:var(--hanko);
+    font-weight:700;
+    text-transform:uppercase;
+  }
+  h1.jp{
+    font-size:clamp(38px,7vw,64px);
+    margin:14px 0 6px;
+    color:var(--indigo-deep);
+    line-height:1.15;
+    font-weight:700;
+  }
+  header p.sub{
+    margin:0;
+    font-size:16px;
+    color:var(--ink-soft);
+    font-weight:500;
+  }
+  header .seal{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:46px;height:46px;
+    border-radius:50%;
+    border:2px solid var(--hanko);
+    color:var(--hanko);
+    font-family:'Shippori Mincho',serif;
+    font-size:18px;
+    margin-bottom:16px;
+    transform:rotate(-6deg);
+  }
+
+  /* ===== Layout with notebook tabs ===== */
+  .book{
+    display:flex;
+    max-width:1180px;
+    margin:0 auto;
+    padding:32px 20px 90px;
+    gap:0;
+    align-items:flex-start;
+  }
+  nav.tabs{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    position:sticky;
+    top:24px;
+    margin-right:-1px;
+    z-index:5;
+  }
+  nav.tabs button{
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:.04em;
+    background:var(--washi-deep);
+    border:1px solid var(--line);
+    border-right:none;
+    color:var(--ink-soft);
+    padding:14px 10px;
+    width:96px;
+    text-align:center;
+    cursor:pointer;
+    border-radius:10px 0 0 10px;
+    transition:background .15s, color .15s, transform .15s;
+    writing-mode:horizontal-tb;
+  }
+  nav.tabs button .jp-tab{display:block;font-family:'Shippori Mincho',serif;font-size:20px;margin-bottom:2px;}
+  nav.tabs button:hover{transform:translateX(-2px);}
+  nav.tabs button.active{
+    background:var(--indigo);
+    color:#fff;
+    border-color:var(--indigo);
+  }
+  nav.tabs button.active .jp-tab{color:#fff;}
+
+  main.panel{
+    flex:1;
+    background:#FFFDF7;
+    border:1px solid var(--line);
+    border-radius:4px;
+    min-height:640px;
+    box-shadow: 6px 6px 0 rgba(43,69,112,0.06);
+    padding:36px 32px;
+  }
+
+  section.chapter{display:none;}
+  section.chapter.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  .chapter-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:6px;
+    border-bottom:2px solid var(--indigo);
+    padding-bottom:14px;
+  }
+  .chapter-head .num{
+    font-family:'Shippori Mincho',serif;
+    color:var(--hanko);
+    font-size:20px;
+    font-weight:700;
+  }
+  .chapter-head h2{
+    font-family:'Shippori Mincho',serif;
+    margin:0;
+    font-size:28px;
+    color:var(--indigo-deep);
+  }
+  .chapter-head .th{
+    color:var(--ink-soft);
+    font-size:15px;
+    font-weight:500;
+  }
+  .chapter-note{
+    color:var(--ink-soft);
+    font-size:14px;
+    margin:14px 0 22px;
+    line-height:1.7;
+    background:var(--washi);
+    border-left:3px solid var(--gold);
+    padding:12px 16px;
+    border-radius:0 6px 6px 0;
+  }
+
+  .group-title{
+    font-size:13px;
+    font-weight:700;
+    color:var(--hanko);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    margin:28px 0 12px;
+  }
+
+  /* kana grid */
+  .kgrid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+  }
+  .kcell{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#fff;
+    padding:10px 6px 8px;
+    text-align:center;
+    cursor:pointer;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .kcell:hover{border-color:var(--indigo); box-shadow:0 2px 8px rgba(43,69,112,0.12);}
+  .kcell.empty{visibility:hidden; cursor:default;}
+  .kcell .glyph{
+    font-family:'Shippori Mincho',serif;
+    font-size:26px;
+    color:var(--ink);
+    display:block;
+  }
+  .kcell .rom{
+    font-size:11px;
+    color:var(--indigo);
+    font-weight:700;
+    letter-spacing:.02em;
+    display:block;
+    margin-top:2px;
+  }
+  .kcell .th{
+    font-size:11px;
+    color:var(--ink-soft);
+    display:block;
+  }
+  .kcell .dot{
+    position:absolute; top:6px; right:8px;
+    width:6px;height:6px;border-radius:50%;
+    background:var(--hanko); opacity:0;
+    transition:opacity .15s;
+  }
+  .kcell.playing .dot{opacity:1;}
+
+  /* kanji cards */
+  .kanjigrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:12px;
+  }
+  .kjcard{
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    padding:14px;
+    cursor:pointer;
+    transition:box-shadow .15s, border-color .15s;
+  }
+  .kjcard:hover{border-color:var(--gold); box-shadow:0 3px 10px rgba(184,134,46,0.15);}
+  .kjcard .glyph{font-family:'Shippori Mincho',serif; font-size:34px; color:var(--indigo-deep);}
+  .kjcard .yomi{font-size:12px; color:var(--hanko); font-weight:700; margin-top:4px;}
+  .kjcard .mean{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+
+  /* dialogue list */
+  .dial{
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    padding:16px 18px;
+    margin-bottom:12px;
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+  }
+  .dial .badge{
+    flex:0 0 auto;
+    width:28px;height:28px;
+    border-radius:50%;
+    border:1.5px solid var(--indigo);
+    color:var(--indigo);
+    font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .dial .content{flex:1;}
+  .dial .jp{font-size:19px; color:var(--ink); font-weight:500;}
+  .dial .rom{font-size:13px; color:var(--indigo); margin-top:2px;}
+  .dial .th{font-size:14px; color:var(--ink-soft); margin-top:4px;}
+  .playbtn{
+    flex:0 0 auto;
+    width:38px;height:38px;
+    border-radius:50%;
+    border:2px solid var(--hanko);
+    background:#fff;
+    color:var(--hanko);
+    font-size:15px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s, color .15s, transform .1s;
+  }
+  .playbtn:hover{background:var(--hanko); color:#fff;}
+  .playbtn:active{transform:scale(.92);}
+
+  .hint{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:6px;
+    margin-bottom:18px;
+  }
+  .hint .dotkey{width:6px;height:6px;border-radius:50%;background:var(--hanko);display:inline-block;}
+
+  footer{
+    text-align:center;
+    padding:26px 20px 40px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width: 780px){
+    .book{flex-direction:column;}
+    nav.tabs{
+      flex-direction:row;
+      width:100%;
+      overflow-x:auto;
+      position:sticky; top:0;
+      background:var(--washi);
+      padding:10px 0;
+      z-index:20;
+    }
+    nav.tabs button{
+      border-radius:10px;
+      border-right:1px solid var(--line);
+      width:auto;
+      flex:0 0 auto;
+    }
+    main.panel{border-radius:10px; padding:22px 16px;}
+    .kgrid{grid-template-columns:repeat(4,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="seal">音</div>
+  <div class="eyebrow">IMM Japan · แบบฝึกหัดภาษาญี่ปุ่น</div>
+  <h1 class="jp">にほんご れんしゅうノート</h1>
+  <p class="sub">สมุดฝึกภาษาญี่ปุ่น — กดที่ตัวอักษรหรือปุ่มลำโพงเพื่อฟังเสียงอ่าน</p>
+</header>
+
+<div class="book">
+  <nav class="tabs">
+    <button class="tab-btn active" data-target="hiragana"><span class="jp-tab">ひ</span>ฮิรางานะ</button>
+    <button class="tab-btn" data-target="katakana"><span class="jp-tab">カ</span>คาตากานะ</button>
+    <button class="tab-btn" data-target="kanji"><span class="jp-tab">漢</span>คันจิ</button>
+    <button class="tab-btn" data-target="kaiwa"><span class="jp-tab">話</span>บทสนทนา</button>
+  </nav>
+
+  <main class="panel">
+
+    <!-- ================= HIRAGANA ================= -->
+    <section class="chapter active" id="hiragana">
+      <div class="chapter-head">
+        <span class="num">1</span>
+        <h2 class="jp">ひらがな</h2>
+        <span class="th">ตัวอักษรฮิรางานะ</span>
+      </div>
+      <div class="hint"><span class="dotkey"></span>กดที่ช่องตัวอักษรเพื่อฟังเสียงอ่าน (ต้องเปิดเสียงอุปกรณ์)</div>
+      <div class="chapter-note">
+        หมายเหตุจากเอกสารต้นฉบับ: สระ "う" มีสองเสียงคือ "อุ" และ "อี" ขึ้นอยู่กับบริบท ชาวญี่ปุ่นไม่ค่อยเน้นความแตกต่างนี้มากนัก
+        และเสียงขุ่น (ตัวอักษรที่มี " เช่น が ざ だ) ชาวไทยอาจได้ยินเป็นเสียงเดียวกับเสียงใส ให้ฟังจากปุ่มเสียงเพื่อแยกความแตกต่าง
+      </div>
+
+      <div class="group-title">เสียงใส (せいおん)</div>
+      <div class="kgrid" id="hira-base"></div>
+
+      <div class="group-title">เสียงขุ่น (だくおん) — が ざ だ ば / เสียงกัก (はんだくおん) — ぱ</div>
+      <div class="kgrid" id="hira-daku"></div>
+
+      <div class="group-title">เสียงควบกล้ำ (ようおん) — きゃ しゃ ちゃ...</div>
+      <div class="kgrid" id="hira-yoon"></div>
+
+      <div class="group-title">เสียงกักและพยัญชนะท้าย</div>
+      <div class="kgrid" id="hira-extra"></div>
+    </section>
+
+    <!-- ================= KATAKANA ================= -->
+    <section class="chapter" id="katakana">
+      <div class="chapter-head">
+        <span class="num">2</span>
+        <h2 class="jp">カタカナ</h2>
+        <span class="th">ตัวอักษรคาตากานะ</span>
+      </div>
+      <div class="hint"><span class="dotkey"></span>คาตากานะออกเสียงเหมือนฮิรางานะทุกตัว ใช้เขียนคำทับศัพท์และชื่อต่างประเทศ</div>
+
+      <div class="group-title">เสียงใส (せいおん)</div>
+      <div class="kgrid" id="kata-base"></div>
+
+      <div class="group-title">เสียงขุ่นและเสียงกัก</div>
+      <div class="kgrid" id="kata-daku"></div>
+
+      <div class="group-title">เสียงควบกล้ำ (ようおん)</div>
+      <div class="kgrid" id="kata-yoon"></div>
+
+      <div class="group-title">เสียงกักและพยัญชนะท้าย</div>
+      <div class="kgrid" id="kata-extra"></div>
+    </section>
+
+    <!-- ================= KANJI ================= -->
+    <section class="chapter" id="kanji">
+      <div class="chapter-head">
+        <span class="num">5</span>
+        <h2 class="jp">かんじ</h2>
+        <span class="th">คันจิพื้นฐาน</span>
+      </div>
+      <div class="chapter-note">
+        คันจิพื้นฐานที่ใช้บ่อยในชีวิตประจำวันและการทำงาน เรียงตามหมวด ตัวเลข วันในสัปดาห์ และคำศัพท์ทั่วไป — กดที่การ์ดเพื่อฟังเสียงอ่าน
+      </div>
+
+      <div class="group-title">ตัวเลข (すうじ)</div>
+      <div class="kanjigrid" id="kanji-num"></div>
+
+      <div class="group-title">วันในสัปดาห์ (ようび)</div>
+      <div class="kanjigrid" id="kanji-day"></div>
+
+      <div class="group-title">คำศัพท์พื้นฐาน</div>
+      <div class="kanjigrid" id="kanji-common"></div>
+    </section>
+
+    <!-- ================= KAIWA ================= -->
+    <section class="chapter" id="kaiwa">
+      <div class="chapter-head">
+        <span class="num">3</span>
+        <h2 class="jp">かいわ</h2>
+        <span class="th">บทสนทนาในห้องเรียน / สถานที่ทำงาน</span>
+      </div>
+      <div class="chapter-note">
+        ตัวอย่างประโยคที่ใช้บ่อยจากบทสนทนาในห้องเรียน (คำพูดของครู) และบทสนทนาให้กำลังใจ — กดปุ่มลำโพงเพื่อฟังเสียง
+      </div>
+
+      <div class="group-title">คำพูดของครู / หัวหน้างาน</div>
+      <div id="kaiwa-sensei"></div>
+
+      <div class="group-title">บทสนทนาให้กำลังใจ</div>
+      <div id="kaiwa-encourage"></div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  จัดทำจากเอกสาร にほんごれんしゅうノート — IMM Japan (Association for International Manpower Development of Medium and Small Enterprises, Japan)<br>
+  เสียงอ่านสร้างจาก Web Speech API ของเบราว์เซอร์ · เสียงอาจแตกต่างกันไปตามอุปกรณ์
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+// [kana, romaji, thai]
+const hiraBase = [
+["あ","a","อะ"],["い","i","อิ"],["う","u","อุ"],["え","e","เอะ"],["お","o","โอะ"],
+["か","ka","คะ"],["き","ki","คิ"],["く","ku","คุ"],["け","ke","เคะ"],["こ","ko","โคะ"],
+["さ","sa","ซะ"],["し","shi","ชิ"],["す","su","ซุ"],["せ","se","เซะ"],["そ","so","โซะ"],
+["た","ta","ทะ"],["ち","chi","ชิ"],["つ","tsu","ทซึ"],["て","te","เทะ"],["と","to","โทะ"],
+["な","na","นะ"],["に","ni","นิ"],["ぬ","nu","นุ"],["ね","ne","เนะ"],["の","no","โนะ"],
+["は","ha","ฮะ"],["ひ","hi","ฮิ"],["ふ","fu","ฟุ"],["へ","he","เฮะ"],["ほ","ho","โฮะ"],
+["ま","ma","มะ"],["み","mi","มิ"],["む","mu","มุ"],["め","me","เมะ"],["も","mo","โมะ"],
+["や","ya","ยะ"],["","",""],["ゆ","yu","ยุ"],["","",""],["よ","yo","โยะ"],
+["ら","ra","ระ"],["り","ri","ริ"],["る","ru","รุ"],["れ","re","เระ"],["ろ","ro","โระ"],
+["わ","wa","วะ"],["","",""],["","",""],["","",""],["を","o","โอะ"],
+];
+const hiraDaku = [
+["が","ga","งะ"],["ぎ","gi","งิ"],["ぐ","gu","งุ"],["げ","ge","เงะ"],["ご","go","โงะ"],
+["ざ","za","ซะ"],["じ","ji","จิ"],["ず","zu","ซึ"],["ぜ","ze","เซะ"],["ぞ","zo","โซะ"],
+["だ","da","ดะ"],["ぢ","ji","จิ"],["づ","zu","ซึ"],["で","de","เดะ"],["ど","do","โดะ"],
+["ば","ba","บะ"],["び","bi","บิ"],["ぶ","bu","บุ"],["べ","be","เบะ"],["ぼ","bo","โบะ"],
+["ぱ","pa","ปะ"],["ぴ","pi","ปิ"],["ぷ","pu","ปุ"],["ぺ","pe","เปะ"],["ぽ","po","โปะ"],
+];
+const hiraYoon = [
+["きゃ","kya","เคียะ"],["きゅ","kyu","คิว"],["きょ","kyo","คิโยะ"],
+["ぎゃ","gya","เกียะ"],["ぎゅ","gyu","กิว"],["ぎょ","gyo","กิโยะ"],
+["しゃ","sha","ชะ"],["しゅ","shu","ชุ"],["しょ","sho","โชะ"],
+["じゃ","ja","จะ"],["じゅ","ju","จุ"],["じょ","jo","โจะ"],
+["ちゃ","cha","ชะ"],["ちゅ","chu","ชุ"],["ちょ","cho","โชะ"],
+["にゃ","nya","เนียะ"],["にゅ","nyu","นิว"],["にょ","nyo","นิโยะ"],
+["ひゃ","hya","เฮียะ"],["ひゅ","hyu","ฮิว"],["ひょ","hyo","ฮิโยะ"],
+["びゃ","bya","เบียะ"],["びゅ","byu","บิว"],["びょ","byo","บิโยะ"],
+["ぴゃ","pya","เปียะ"],["ぴゅ","pyu","ปิว"],["ぴょ","pyo","ปิโยะ"],
+["みゃ","mya","เมียะ"],["みゅ","myu","มิว"],["みょ","myo","มิโยะ"],
+["りゃ","rya","เรียะ"],["りゅ","ryu","ริว"],["りょ","ryo","ริโยะ"],
+];
+const hiraExtra = [["っ","(っ)","เสียงกัก"],["ん","n","ตัวสะกด น/ง"]];
+
+// Katakana mirrors hiragana phonetics
+function toKata(list, map){
+  return list.map(([h,r,t])=>[map[h]||"", r, t]);
+}
+const hiraganaToKatakana = {
+"あ":"ア","い":"イ","う":"ウ","え":"エ","お":"オ",
+"か":"カ","き":"キ","く":"ク","け":"ケ","こ":"コ",
+"さ":"サ","し":"シ","す":"ス","せ":"セ","そ":"ソ",
+"た":"タ","ち":"チ","つ":"ツ","て":"テ","と":"ト",
+"な":"ナ","に":"ニ","ぬ":"ヌ","ね":"ネ","の":"ノ",
+"は":"ハ","ひ":"ヒ","ふ":"フ","へ":"ヘ","ほ":"ホ",
+"ま":"マ","み":"ミ","む":"ム","め":"メ","も":"モ",
+"や":"ヤ","ゆ":"ユ","よ":"ヨ",
+"ら":"ラ","り":"リ","る":"ル","れ":"レ","ろ":"ロ",
+"わ":"ワ","を":"ヲ",
+"が":"ガ","ぎ":"ギ","ぐ":"グ","げ":"ゲ","ご":"ゴ",
+"ざ":"ザ","じ":"ジ","ず":"ズ","ぜ":"ゼ","ぞ":"ゾ",
+"だ":"ダ","ぢ":"ヂ","づ":"ヅ","で":"デ","ど":"ド",
+"ば":"バ","び":"ビ","ぶ":"ブ","べ":"ベ","ぼ":"ボ",
+"ぱ":"パ","ぴ":"ピ","ぷ":"プ","ぺ":"ペ","ぽ":"ポ",
+"きゃ":"キャ","きゅ":"キュ","きょ":"キョ",
+"ぎゃ":"ギャ","ぎゅ":"ギュ","ぎょ":"ギョ",
+"しゃ":"シャ","しゅ":"シュ","しょ":"ショ",
+"じゃ":"ジャ","じゅ":"ジュ","じょ":"ジョ",
+"ちゃ":"チャ","ちゅ":"チュ","ちょ":"チョ",
+"にゃ":"ニャ","にゅ":"ニュ","にょ":"ニョ",
+"ひゃ":"ヒャ","ひゅ":"ヒュ","ひょ":"ヒョ",
+"びゃ":"ビャ","びゅ":"ビュ","びょ":"ビョ",
+"ぴゃ":"ピャ","ぴゅ":"ピュ","ぴょ":"ピョ",
+"みゃ":"ミャ","みゅ":"ミュ","みょ":"ミョ",
+"りゃ":"リャ","りゅ":"リュ","りょ":"リョ",
+"っ":"ッ","ん":"ン"
+};
+
+const kataBase = toKata(hiraBase, hiraganaToKatakana);
+const kataDaku = toKata(hiraDaku, hiraganaToKatakana);
+const kataYoon = toKata(hiraYoon, hiraganaToKatakana);
+const kataExtra = toKata(hiraExtra, hiraganaToKatakana);
+
+// Kanji: [glyph, reading(s), thai meaning]
+const kanjiNum = [
+["一","いち","หนึ่ง (1)"],["二","に","สอง (2)"],["三","さん","สาม (3)"],
+["四","し・よん","สี่ (4)"],["五","ご","ห้า (5)"],["六","ろく","หก (6)"],
+["七","しち・なな","เจ็ด (7)"],["八","はち","แปด (8)"],["九","きゅう・く","เก้า (9)"],
+["十","じゅう","สิบ (10)"],
+];
+const kanjiDay = [
+["月","げつ","วันจันทร์ / เดือน"],["火","か","วันอังคาร / ไฟ"],
+["水","すい","วันพุธ / น้ำ"],["木","もく","วันพฤหัสฯ / ต้นไม้"],
+["金","きん","วันศุกร์ / ทอง เงิน"],["土","ど","วันเสาร์ / ดิน"],
+["日","にち","วันอาทิตย์ / วัน แดด"],
+];
+const kanjiCommon = [
+["人","ひと・じん","คน"],["会社","かいしゃ","บริษัท"],["時間","じかん","เวลา"],
+["休み","やすみ","วันหยุด / พัก"],["仕事","しごと","งาน"],["名前","なまえ","ชื่อ"],
+["学校","がっこう","โรงเรียน"],["先生","せんせい","ครู อาจารย์"],["今日","きょう","วันนี้"],
+["明日","あした","พรุ่งนี้"],["電車","でんしゃ","รถไฟฟ้า"],["食べる","たべる","กิน"],
+];
+
+// Kaiwa: [jp, romaji, thai]
+const kaiwaSensei = [
+["たってください。","tatte kudasai","กรุณายืนขึ้น"],
+["たたないでください。","tatanaide kudasai","กรุณาอย่ายืนขึ้น"],
+["すわってください。","suwatte kudasai","กรุณานั่ง"],
+["すわらないでください。","suwaranaide kudasai","กรุณาอย่านั่ง"],
+["はやくしてください。","hayaku shite kudasai","กรุณารีบทำ"],
+["よんでください。","yonde kudasai","กรุณาอ่าน"],
+];
+const kaiwaEncourage = [
+["がんばってくださいね。／がんばってね。","ganbatte kudasai ne / ganbatte ne","พยายามหน่อยนะครับ/คะ (พยายามนะ / สู้ๆ!)"],
+["はい。がんばります。ありがとうございます。","hai, ganbarimasu. arigatou gozaimasu","ครับ/ค่ะ ผม/ดิฉันจะพยายามครับ/ค่ะ ขอบคุณครับ/ค่ะ"],
+];
+
+/* ---------- RENDER ---------- */
+function speak(text, btnEl){
+  if(!('speechSynthesis' in window)){ alert('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ja-JP';
+  u.rate = 0.82;
+  if(btnEl){
+    btnEl.classList.add('playing');
+    u.onend = ()=>btnEl.classList.remove('playing');
+  }
+  window.speechSynthesis.speak(u);
+}
+
+function renderKgrid(containerId, data){
+  const el = document.getElementById(containerId);
+  el.innerHTML = data.map(([g,r,t])=>{
+    if(!g) return '<div class="kcell empty"></div>';
+    return `<div class="kcell" data-jp="${g}">
+      <span class="dot"></span>
+      <span class="glyph jp">${g}</span>
+      <span class="rom">${r}</span>
+      <span class="th">${t}</span>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.kcell:not(.empty)').forEach(cell=>{
+    cell.addEventListener('click', ()=>speak(cell.dataset.jp, cell));
+  });
+}
+
+function renderKanji(containerId, data){
+  const el = document.getElementById(containerId);
+  el.innerHTML = data.map(([g,y,m])=>`
+    <div class="kjcard" data-jp="${g}">
+      <span class="glyph jp">${g}</span>
+      <div class="yomi">${y}</div>
+      <div class="mean">${m}</div>
+    </div>`).join('');
+  el.querySelectorAll('.kjcard').forEach(card=>{
+    card.addEventListener('click', ()=>speak(card.dataset.jp, card));
+  });
+}
+
+function renderDial(containerId, data){
+  const el = document.getElementById(containerId);
+  el.innerHTML = data.map(([jp,rom,th],i)=>`
+    <div class="dial">
+      <div class="badge">${i+1}</div>
+      <div class="content">
+        <div class="jp">${jp}</div>
+        <div class="rom">${rom}</div>
+        <div class="th">${th}</div>
+      </div>
+      <button class="playbtn" data-jp="${jp.replace(/"/g,'&quot;')}" aria-label="ฟังเสียง">▶</button>
+    </div>`).join('');
+  el.querySelectorAll('.playbtn').forEach(btn=>{
+    btn.addEventListener('click', ()=>speak(btn.dataset.jp, btn));
+  });
+}
+
+renderKgrid('hira-base', hiraBase);
+renderKgrid('hira-daku', hiraDaku);
+renderKgrid('hira-yoon', hiraYoon);
+renderKgrid('hira-extra', hiraExtra);
+
+renderKgrid('kata-base', kataBase);
+renderKgrid('kata-daku', kataDaku);
+renderKgrid('kata-yoon', kataYoon);
+renderKgrid('kata-extra', kataExtra);
+
+renderKanji('kanji-num', kanjiNum);
+renderKanji('kanji-day', kanjiDay);
+renderKanji('kanji-common', kanjiCommon);
+
+renderDial('kaiwa-sensei', kaiwaSensei);
+renderDial('kaiwa-encourage', kaiwaEncourage);
+
+/* ---------- TABS ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.target).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
